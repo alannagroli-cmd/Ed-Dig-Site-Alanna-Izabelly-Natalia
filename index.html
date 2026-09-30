@@ -3,15 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <!-- Título descritivo essencial para leitores de tela e SEO -->
+    <title>Essência Studio | Beleza, Cuidado e Bem-Estar</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Essencia Studio</h1>
-  <h2> Quem somos?</h2>
-  <p>Nosso Studio de Beleza foi criado para proporcionar um momento de cuidado, beleza e bem-estar.
-     Oferecemos servicos personalizados de acordo com as necessidades de cada cliente, sempre prezando pela qualidade, higiene e excelencia no atendimento.  
 
-    Trabalhamos com horario agendado, garantindo um atendimento tranquilo, exclusivo e pensado para que voce se sinta ainda mais linda e confiante.</p>
-    <img src="logotipo.png" alt="descrever com detalhes para uma pessoa cega entender a logotipo">
+    <!-- Link de atalho acessível: invisível até receber foco via tecla TAB -->
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO PRINCIPAL DA PÁGINA (Landmark <header>) -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Logotipo da empresa -->
+            <div class="logo-container">
+                <!-- Atributo alt descritivo e contextualizado para pessoas cegas -->
+                <img src="logotipo.png" alt="Logotipo do Essência Studio: ilustração estilizada de uma flor de lótus em tons rosa e dourado, simbolizando beleza e cuidado." class="logo-img">
+            </div>
+
+            <!-- MENU DE NAVEGAÇÃO (Landmark <nav>) -->
+            <!-- aria-label identifica o propósito do menu quando existem múltiplos na página -->
+            <nav class="nav" aria-label="Navegação Principal">
+                <ul class="nav-list">
+                    <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#agendamento" class="nav-link">Agendamento</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (Landmark <main>) - Deve ser único por página -->
+    <main id="conteudo-principal" tabindex="-1">
+
+        <!-- SESSÃO INSTITUCIONAL / SOBRE NÓS -->
+        <section id="sobre" class="section sobre-section" aria-labelledby="titulo-sobre">
+            <div class="container">
+                <!-- h1 representa o título principal do site/página -->
+                <h1 id="titulo-sobre" class="section-title">Bem-vinda ao Essência Studio</h1>
+                
+                <div class="sobre-content">
+                    <p class="lead-text">
+                        Nosso Studio de Beleza foi criado para proporcionar um momento exclusivo de cuidado, renovação e bem-estar.
+                    </p>
+                    <p>
+                        Oferecemos serviços personalizados de acordo com as necessidades de cada cliente, sempre prezando pela qualidade, rigorosa higiene e excelência no atendimento. Trabalhamos exclusivamente com horário agendado, garantindo um ambiente tranquilo, acolhedor e pensado para que você se sinta ainda mais linda e confiante.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SESSÃO DE SERVIÇOS (COM ARTIGOS SEMÂNTICOS) -->
+        <section id="servicos" class="section servicos-section" aria-labelledby="titulo-servicos">
+            <div class="container">
+                <h2 id="titulo-servicos" class="section-title">Nossos Serviços Especiais</h2>
+                
+                <div class="servicos-grid">
+                    <!-- <article> representa um conteúdo autônomo e reutilizável -->
+                    <article class="card-servico">
+                        <h3>Cabelos &amp; Coloração</h3>
+                        <p>Cortes modernos, mechas, tratamentos de reconstrução e hidratação profunda sob medida para os seus fios.</p>
+                        <!-- Botão com papel interativo claro e contraste alto -->
+                        <a href="#agendamento" class="btn btn-primary">Agendar Serviço</a>
+                    </article>
+
+                    <article class="card-servico">
+                        <h3>Design de Sobrancelhas</h3>
+                        <p>Valorização do seu olhar com técnicas de mapeamento facial, henna e micropigmentação suave.</p>
+                        <a href="#agendamento" class="btn btn-primary">Agendar Serviço</a>
+                    </article>
+
+                    <article class="card-servico">
+                        <h3>Manicure &amp; Pedicure</h3>
+                        <p>Cuidado completo para as mãos e pés, com esterilização rigorosa em autoclave e esmaltação duradoura.</p>
+                        <a href="#agendamento" class="btn btn-primary">Agendar Serviço</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SESSÃO DE CONTATO E FORMULÁRIO ACESSÍVEL -->
+        <section id="contato" class="section contato-section" aria-labelledby="titulo-contato">
+            <div class="container">
+                <h2 id="titulo-contato" class="section-title">Fale Conosco e Agende seu Horário</h2>
+                <p class="section-description">Preencha o formulário abaixo ou entre em contato direto pelo nosso canal de atendimento.</p>
+
+                <!-- Formulário com estrutura acessível -->
+                <form action="#" method="POST" class="form-contato" novalidate>
+                    
+                    <!-- Campo Nome -->
+                    <div class="form-group">
+                        <!-- O atributo 'for' do label DEVE corresponder ao 'id' do input -->
+                        <label for="nome" class="form-label">Nome Completo <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="nome" name="nome" class="form-input" required aria-required="true" autocomplete="name" placeholder="Ex: Maria Silva">
+                    </div>
+
+                    <!-- Campo E-mail -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">E-mail <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" class="form-input" required aria-required="true" autocomplete="email" placeholder="nome@exemplo.com">
+                    </div>
+
+                    <!-- Campo Telefone/WhatsApp -->
+                    <div class="form-group">
+                        <label for="telefone" class="form-label">Telefone / WhatsApp <span class="required" aria-hidden="true">*</span></label>
+                        <!-- aria-describedby conecta a instrução extra ao leitor de tela -->
+                        <input type="tel" id="telefone" name="telefone" class="form-input" required aria-required="true" aria-describedby="dica-telefone" placeholder="(11) 99999-9999">
+                        <small id="dica-telefone" class="form-help">Informe o DDD seguido do número para entrarmos em contato via WhatsApp.</small>
+                    </div>
+
+                    <!-- Campo Mensagem -->
+                    <div class="form-group">
+                        <label for="mensagem" class="form-label">Como podemos ajudar? <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="mensagem" name="mensagem" class="form-textarea" rows="4" required aria-required="true" placeholder="Descreva os serviços do seu interesse ou suas dúvidas..."></textarea>
+                    </div>
+
+                    <!-- Botão de envio -->
+                    <button type="submit" class="btn btn-submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ DA PÁGINA (Landmark <footer>) -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <p><strong>Essência Studio de Beleza</strong></p>
+                <p>Atendimento exclusivo com horário agendado.</p>
+                <p>Endereço: Av. Principal da Beleza, 1000 - Sala 42</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Essência Studio. Todos os direitos reservados. Projeto Acessível conforme WCAG 2.1 AA.</p>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
